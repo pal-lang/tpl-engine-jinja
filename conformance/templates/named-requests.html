@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+{% block body %}
+<a href="{{ url_for('home') }}">Home</a>
+<form action="{{ url_for("save_item", item_id=item.id) }}" method="post">
+  <button>Save</button>
+</form>
+<a href="{{ url_for(page_name) }}">Next</a>
+<a href="/about">About</a>
+{% endblock %}

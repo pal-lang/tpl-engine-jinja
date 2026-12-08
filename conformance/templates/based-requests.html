@@ -1,0 +1,10 @@
+<a href="{{ base_url }}/items/{{ item.id }}">Item</a>
+<form method="post" action="{{ action_url }}"><button>Send</button></form>
+<a href="{{ base_url }}?page=2">Next</a>
+<a href="/files/{{ name }}.txt">File</a>
+<script>
+  async function list(apiBase) { return fetch(`${apiBase}/items`); }
+  async function add(body) { return fetch("{{ api_url }}/items/new", { method: "POST", body }); }
+  async function one(apiBase, id) { return fetch(`${apiBase}/items/` + id); }
+  async function any(url) { return fetch(url); }
+</script>

@@ -1,0 +1,19 @@
+<form method="post" action="/items">
+  <button>Add</button>
+</form>
+<form action="/search"><input name="q"></form>
+<a href="/items/new">New</a>
+<a href="/items/{{ item.id }}/edit">Edit</a>
+<a href="{{ next_url }}">Next</a>
+<a href="/files/{{ name }}.txt">File</a>
+<a href="https://example.com/help">Help</a>
+<a href="#top">Top</a>
+<link rel="stylesheet" href="/static/site.css">
+<script>
+  async function load() { return fetch('/api/items'); }
+  async function save(body) {
+    return fetch("/api/items", { method: "POST", body });
+  }
+  async function one(id) { return fetch(`/api/items/${id}?full=${1}`); }
+  async function base(path) { return fetch(`${window.base}/api/x`); }
+</script>

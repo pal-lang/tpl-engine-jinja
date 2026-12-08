@@ -1,0 +1,11 @@
+<nav>
+{% if user.is_admin %}
+  <a href="/admin">Admin</a>
+  {% if user.can_read_logs %}
+    <a href="/admin/logs" class="{% if active == 'logs' %}on{% endif %}">Logs</a>
+  {% endif %}
+{% else %}
+  <a href="/login">Sign in</a>
+{% endif %}
+<a href="/home">Home</a>
+</nav>

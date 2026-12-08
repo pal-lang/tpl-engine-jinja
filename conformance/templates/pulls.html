@@ -1,0 +1,7 @@
+{% extends "layout.html" %}
+{% import "macros.html" as macros %}
+{% from "forms.html" import field, button %}
+{% block content %}
+  {% include "partial.html" ignore missing %}
+  {% include page_name %}
+{% endblock %}
